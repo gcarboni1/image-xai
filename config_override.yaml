@@ -1,0 +1,32 @@
+data:
+  image_paths:
+  - data/sample_images/
+  normalize:
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+  resize:
+  - 224
+  - 224
+experiment:
+  baseline: zero
+  methods:
+  - integrated_gradients
+  - deeplift
+  n_steps: 50
+  top_k_features: 100
+model:
+  device: auto
+  name: vgg16
+  pretrained: true
+output:
+  colormap: RdYlGn
+  results_dir: results/
+  save_csv: true
+  save_heatmap: true
+  save_report: true

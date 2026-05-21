@@ -1,0 +1,27 @@
+model:
+  name: vgg16
+  pretrained: true
+  device: auto  # auto = usa GPU se disponibile, altrimenti CPU
+
+experiment:
+  methods:
+    - integrated_gradients
+    - deeplift
+  top_k_features: 500          # top pixel da estrarre e ordinare
+  n_steps: 50                  # passi per Integrated Gradients
+  baseline: zero               # baseline: "zero" | "random" | "mean"
+
+data:
+  image_paths:
+    - data/sample_images/      # directory o lista di path
+  resize: [224, 224]
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+output:
+  results_dir: results/
+  save_heatmap: true
+  save_csv: true
+  save_report: true
+  colormap: RdYlGn             # colormap matplotlib per heatmap
